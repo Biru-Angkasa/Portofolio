@@ -38,7 +38,8 @@ class SitemapController extends Controller
             'homeLastModified' => $homeLastModified,
         ])->withHeaders([
             'Content-Type' => 'application/xml; charset=UTF-8',
-            'Cache-Control' => 'public, max-age=300',
+            'Cache-Control' => 'public, max-age=300, s-maxage=300, stale-while-revalidate=60, stale-if-error=604800',
+            'X-Robots-Tag' => 'noindex',
         ]);
     }
 }

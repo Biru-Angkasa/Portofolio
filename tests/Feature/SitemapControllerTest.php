@@ -52,7 +52,11 @@ class SitemapControllerTest extends TestCase
     {
         $response = $this->get('https://portfolio.example/sitemap.xml');
 
-        $response->assertHeader('Cache-Control', 'max-age=300, public');
+        $response->assertHeader(
+            'Cache-Control',
+            'max-age=300, public, s-maxage=300, stale-if-error=604800, stale-while-revalidate=60'
+        );
+        $response->assertHeader('X-Robots-Tag', 'noindex');
         $response->assertHeaderMissing('Set-Cookie');
     }
 
