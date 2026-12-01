@@ -26,7 +26,7 @@ return [
 
     'role' => 'IT Infrastructure & Technical Support Engineer',
 
-    'lead' => 'IT Infrastructure & Technical Support Engineer dengan pengalaman 2+ tahun menangani L1/L2 technical support, konfigurasi MikroTik dari nol (WAN/LAN, DHCP, NAT, Firewall, VLAN), perangkat multi-vendor, dan pemeliharaan fiber optic (FTTH/ODP). Berpengalaman dalam digitalisasi alur kerja dan implementasi aplikasi internal berbantuan AI yang digunakan sekitar 30 pengguna, termasuk deployment self-hosted melalui Cloudflare Tunnel.',
+    'lead' => '2+ tahun menangani L1/L2 technical support, konfigurasi MikroTik dari nol, dan pemeliharaan fiber optic (FTTH/ODP) untuk 50+ pelanggan per minggu. Juga mengimplementasikan aplikasi operasional berbantuan AI yang digunakan sekitar 30 pengguna.',
 
     'location' => 'Jakarta Pusat, DKI Jakarta',
 
@@ -60,9 +60,9 @@ return [
         ],
     ],
 
-    'about' => 'IT Infrastructure & Technical Support Engineer dengan pengalaman 2+ tahun menangani L1/L2 technical support, RMA/garansi, dan troubleshooting on-site maupun remote untuk 50+ pelanggan per minggu. Berpengalaman mengonfigurasi MikroTik RouterOS dari awal (WAN/LAN, DHCP, NAT, Firewall, VLAN), melakukan device staging perangkat jaringan multi-vendor (MikroTik, Ruijie, Ubiquiti, Cambium, TP-Link, V-SOL), perangkat PoE/PoF, instalasi dan peremajaan CCTV, serta mendukung pemeliharaan jaringan fiber optic (FTTH/ODP).
+    'about' => 'Di layanan after-sales dan operasional lapangan, fokus utama saya menjaga perangkat dan konektivitas tetap stabil. Pekerjaan sehari-hari mencakup konfigurasi MikroTik RouterOS (WAN/LAN, DHCP, NAT, Firewall, VLAN), device staging perangkat multi-vendor (Ruijie, Ubiquiti, Cambium, TP-Link, V-SOL), perangkat PoE/PoF, instalasi dan peremajaan CCTV, serta validasi jalur fiber optic (FTTH/ODP).
 
-Selain operasional infrastruktur, saya mengidentifikasi kendala proses manual dan mengubah kebutuhan operasional menjadi solusi digital melalui implementasi aplikasi berbantuan AI—mencakup requirement gathering, pemetaan alur kerja, pengarahan dan evaluasi hasil AI, pengujian iteratif dan UAT, hingga deployment self-hosted serta konfigurasi domain menggunakan Cloudflare Tunnel.',
+Selain infrastruktur jaringan, saya memetakan bottleneck proses manual dan mengubahnya menjadi aplikasi operasional berbantuan AI. Cakupannya meliputi requirement gathering, evaluasi hasil implementasi AI, functional testing dan UAT bersama tim operasional, hingga deployment self-hosted serta konfigurasi domain menggunakan Cloudflare Tunnel.',
 
     'experiences' => [
         [

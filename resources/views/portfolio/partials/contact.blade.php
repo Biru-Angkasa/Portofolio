@@ -46,7 +46,7 @@
                                 </span>
                                 <div class="min-w-0 flex-1">
                                     <p class="text-[11px] font-semibold tracking-[0.14em] text-soft uppercase">{{ __('portfolio.contact.direct_email') }}</p>
-                                    <a href="mailto:{{ $portfolio['email'] }}" class="mt-0.5 block text-base font-semibold break-all text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg">{{ $portfolio['email'] }}</a>
+                                    <p class="mt-0.5 text-base font-semibold break-all text-ink sm:text-lg">{{ $portfolio['email'] }}</p>
                                 </div>
                             </div>
 
@@ -67,7 +67,7 @@
                             <span class="sr-only" aria-live="polite" data-copy-email-status></span>
                         </div>
 
-                        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-1 text-sm text-soft">
+                        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-1 text-sm text-soft">
                             <span class="inline-flex items-center gap-2">
                                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 text-accent">
                                     <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
@@ -75,10 +75,7 @@
                                 </svg>
                                 <span>{{ $portfolio['location'] }}</span>
                             </span>
-                            <a href="{{ $cvRoute }}" download class="inline-flex items-center gap-2 font-semibold text-accent transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                                <span>{{ __('portfolio.contact.download_cv_pdf') }}</span>
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" /></svg>
-                            </a>
+                            <span class="text-xs font-medium text-soft">{{ __('portfolio.contact.support_mode') }}</span>
                         </div>
                     </div>
                 </div>
@@ -115,11 +112,6 @@
                                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-slate-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"><path d="M7 17 17 7M7 7h10v10" /></svg>
                             </a>
                         @endforeach
-                    </div>
-
-                    <div class="relative flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-5 text-xs text-slate-300">
-                        <span>{{ $portfolio['role'] }}</span>
-                        <span class="text-slate-400">{{ __('portfolio.contact.support_mode') }}</span>
                     </div>
                 </div>
             </div>

@@ -14,7 +14,7 @@ return [
     'contact_intro' => 'Have a technical challenge or opportunity to discuss? Reach out via email or any direct channel.',
     'role' => 'IT Infrastructure & Technical Support Engineer',
     'location' => 'Central Jakarta, DKI Jakarta',
-    'lead' => 'IT Infrastructure & Technical Support Engineer with 2+ years of experience handling L1/L2 technical support, MikroTik RouterOS configuration from scratch (WAN/LAN, DHCP, NAT, Firewall, VLAN), multi-vendor networking devices, and fiber optic maintenance (FTTH/ODP). Experienced in workflow digitization and AI-assisted internal applications adopted by ~30 users, including self-hosted deployment via Cloudflare Tunnel.',
+    'lead' => '2+ years handling L1/L2 technical support, MikroTik RouterOS configuration from scratch, and fiber optic maintenance (FTTH/ODP) for 50+ customers weekly. Also implement AI-assisted internal operational applications used by ~30 users.',
     'meta' => [
         'title' => 'Tian Maysa Portfolio — IT Infrastructure & Technical Support Engineer',
         'description' => 'IT Infrastructure & Technical Support Engineer in Jakarta. Experienced in MikroTik configuration, FTTH/ODP fiber optics, L1/L2 technical support, and AI-assisted digital solutions.',
@@ -36,9 +36,9 @@ return [
             'context' => 'AI-assisted operational apps at Tarmoc.',
         ],
     ],
-    'about' => 'IT Infrastructure & Technical Support Engineer with 2+ years of experience in L1/L2 technical support, RMA/warranty handling, and on-site/remote troubleshooting for 50+ customers weekly. Experienced in configuring MikroTik RouterOS from initial setup (WAN/LAN, DHCP, NAT, Firewall, VLAN), staging multi-vendor networking equipment (MikroTik, Ruijie, Ubiquiti, Cambium, TP-Link, V-SOL), PoE/PoF devices, CCTV installation and refurbishment, and supporting FTTH/ODP fiber optic maintenance.
+    'about' => 'Across after-sales support and field operations, my primary focus is keeping devices and connectivity reliable. Day-to-day work covers MikroTik RouterOS setup (WAN/LAN, DHCP, NAT, Firewall, VLAN), multi-vendor device staging (Ruijie, Ubiquiti, Cambium, TP-Link, V-SOL), PoE/PoF systems, CCTV installation and refurbishment, as well as FTTH/ODP fiber optic validation.
 
-Beyond core infrastructure operations, I identify manual workflow bottlenecks and translate operational requirements into functional digital solutions through AI-assisted application implementation—covering requirement gathering, workflow mapping, directing and evaluating AI-generated output, iterative testing and UAT, as well as self-hosted deployment and domain configuration via Cloudflare Tunnel.',
+Beyond network infrastructure, I map manual workflow bottlenecks and turn operational needs into AI-assisted internal applications. This covers requirement gathering, evaluating AI-generated implementations, iterative functional testing and UAT with operational staff, through self-hosted deployment and domain configuration via Cloudflare Tunnel.',
     'experiences' => [
         [
             'organization' => 'Tarmoc',
