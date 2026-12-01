@@ -21,8 +21,8 @@ class PortfolioPageTest extends TestCase
         $this->assertSame('Person', $schema['mainEntity']['@type']);
         $this->assertSame('https://portfolio.example#person', $schema['mainEntity']['@id']);
         $this->assertSame('Tian Maysa', $schema['mainEntity']['name']);
-        $this->assertSame('Network & Technical Support Engineer', $schema['mainEntity']['jobTitle']);
-        $this->assertContains('MikroTik', $schema['mainEntity']['knowsAbout']);
+        $this->assertSame('IT Infrastructure & Technical Support Engineer', $schema['mainEntity']['jobTitle']);
+        $this->assertContains('MikroTik RouterOS', $schema['mainEntity']['knowsAbout']);
         $this->assertSame([
             'https://www.instagram.com/yaanmys/',
             'https://www.linkedin.com/in/tian-maysa/',
@@ -75,8 +75,8 @@ class PortfolioPageTest extends TestCase
     {
         $response = $this->get('https://portfolio.example/?source=search');
 
-        $response->assertSee('<title>Web Portofolio Tian Maysa — Network &amp; Technical Support Engineer</title>', false);
-        $response->assertSee('<meta name="description" content="Network &amp; Technical Support Engineer di Jakarta. Berpengalaman di MikroTik, fiber optic, after-sales, dan pengembangan aplikasi internal. Lihat portofolio.">', false);
+        $response->assertSee('<title>Web Portofolio Tian Maysa — IT Infrastructure &amp; Technical Support Engineer</title>', false);
+        $response->assertSee('<meta name="description" content="IT Infrastructure &amp; Technical Support Engineer di Jakarta. Berpengalaman di konfigurasi MikroTik, fiber optic FTTH/ODP, L1/L2 support, dan implementasi solusi digital berbantuan AI.">', false);
         $response->assertSee('<meta name="robots" content="index, follow">', false);
         $response->assertSee('<link rel="canonical" href="https://portfolio.example">', false);
         $response->assertSee('<meta property="og:url" content="https://portfolio.example">', false);
@@ -88,12 +88,12 @@ class PortfolioPageTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertSee('Tian Maysa');
-        $response->assertSee('Network & Technical Support Engineer');
+        $response->assertSee('IT Infrastructure & Technical Support Engineer');
         $response->assertSee('L1/L2 support & RMA di Tarmoc.');
-        $response->assertSee('Saat PKL fiber optic di Telkom.');
+        $response->assertSee('Validasi jalur fiber optic saat PKL di Telkom.');
         $response->assertSee('Tarmoc');
         $response->assertSee('PT Telkom Indonesia');
-        $response->assertSee('Menangani operasional teknis dan pengecekan pada sekitar 50 titik ODP selama masa praktik.');
+        $response->assertSee('Mendukung inspeksi lapangan dan link validation koneksi pelanggan pada sekitar 50 titik ODP selama masa praktik.');
         $response->assertSee('Universitas Teknologi Muhammadiyah');
         $response->assertSee('BNSP Fiber Optik Telkom');
         $response->assertSee('fresstheend@gmail.com');

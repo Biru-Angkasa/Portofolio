@@ -25,7 +25,7 @@ class SiteProfile extends Model
         ], $portfolio['socials']);
         $portfolio['meta'] = [
             'title' => 'Web Portofolio '.$portfolio['name'].' — '.$portfolio['role'],
-            'description' => $portfolio['role'].' di Jakarta. Berpengalaman di MikroTik, fiber optic, after-sales, dan pengembangan aplikasi internal. Lihat portofolio.',
+            'description' => $portfolio['role'].' di Jakarta. Berpengalaman di konfigurasi MikroTik, fiber optic FTTH/ODP, L1/L2 support, dan implementasi solusi digital berbantuan AI.',
         ];
 
         return $portfolio;
