@@ -1,13 +1,81 @@
-<footer class="bg-[#0d213c] text-white">
-    <div class="mx-auto grid w-full max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_1fr_1fr] md:px-8 md:py-20">
-        <div class="flex flex-col items-start gap-4"><p class="text-3xl font-semibold tracking-tight">{{ $portfolio['name'] }}</p><p class="text-sm text-slate-300">{{ $portfolio['role'] }}</p><a href="mailto:{{ $portfolio['email'] }}" class="max-w-full text-sm break-all text-slate-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{{ $portfolio['email'] }}</a><p class="text-sm text-slate-300">{{ $portfolio['location'] }}</p></div>
-        <div class="flex flex-col items-start gap-4"><h2 class="text-base font-semibold">Jelajahi</h2>@foreach ($navigation as $key => $menu)<a href="{{ route('home') }}#{{ $key === 'portofolio' ? 'bukti' : $key }}" class="text-sm text-slate-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{{ $menu['label'] }}</a>@endforeach</div>
-        <div class="flex flex-col items-start gap-4">
-            <h2 class="text-base font-semibold">Terhubung</h2>
-            <div class="flex flex-wrap gap-3">
-                @include('portfolio.partials.social-links', ['socials' => $portfolio['socials'], 'variant' => 'dark'])
+<footer class="relative overflow-hidden bg-[#0b1c33] text-white">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/35 to-transparent" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 85% 0%, rgba(96, 165, 250, 0.28), transparent 45%), radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px); background-size: 100% 100%, 26px 26px;" aria-hidden="true"></div>
+
+    <div class="relative mx-auto w-full max-w-7xl px-5 pt-14 pb-12 md:px-8 md:pt-18 md:pb-14">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)_minmax(0,1.05fr)] lg:gap-12">
+            <div class="flex flex-col items-start gap-5">
+                <div class="flex items-center gap-3.5">
+                    <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.08] text-sm font-semibold tracking-tight text-white" aria-hidden="true">{{ $portfolio['monogram'] }}</span>
+                    <div>
+                        <p class="text-xl font-semibold tracking-tight text-white">{{ $portfolio['name'] }}<span class="text-sky-300">.</span></p>
+                        <p class="text-xs font-medium text-sky-200/85">{{ $portfolio['role'] }}</p>
+                    </div>
+                </div>
+
+                <p class="max-w-sm text-sm leading-7 text-slate-300">
+                    Infrastruktur jaringan, konfigurasi MikroTik, L1/L2 technical support, fiber optic FTTH/ODP, serta implementasi solusi digital berbantuan AI.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300">
+                    <a href="mailto:{{ $portfolio['email'] }}" class="inline-flex items-center gap-2 break-all transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0 text-sky-300">
+                            <rect width="20" height="16" x="2" y="4" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                        <span>{{ $portfolio['email'] }}</span>
+                    </a>
+                    <span class="inline-flex items-center gap-1.5 text-slate-400">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0 text-sky-300">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span>{{ $portfolio['location'] }}</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-start gap-4">
+                <h2 class="text-[11px] font-semibold tracking-[0.18em] text-slate-400 uppercase">Jelajahi</h2>
+                <nav aria-label="Navigasi footer" class="grid w-full max-w-xs grid-cols-2 gap-x-6 gap-y-2.5">
+                    @foreach ($navigation as $key => $menu)
+                        <a href="{{ route('home') }}#{{ $key === 'portofolio' ? 'bukti' : $key }}" class="group inline-flex items-center gap-1.5 text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                            <span class="h-px w-2 bg-white/25 transition-all group-hover:w-3 group-hover:bg-sky-300" aria-hidden="true"></span>
+                            <span>{{ $menu['label'] }}</span>
+                        </a>
+                    @endforeach
+                </nav>
+            </div>
+
+            <div class="flex flex-col items-start gap-5">
+                <div class="flex flex-col gap-3">
+                    <h2 class="text-[11px] font-semibold tracking-[0.18em] text-slate-400 uppercase">Terhubung</h2>
+                    <div class="flex flex-wrap gap-2.5">
+                        @include('portfolio.partials.social-links', ['socials' => $portfolio['socials'], 'variant' => 'dark'])
+                    </div>
+                </div>
+
+                <div class="flex w-full items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5">
+                    <div class="min-w-0">
+                        <p class="text-xs font-semibold text-white">Ringkasan cepat</p>
+                        <p class="mt-0.5 text-xs text-slate-400">CV terbaru format PDF</p>
+                    </div>
+                    <a href="{{ route('cv.download') }}" download class="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-white/40 hover:bg-white hover:text-[#0b1c33] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        <span>Unduh CV</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" /></svg>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
-    <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-white/15 px-5 py-6 text-xs text-slate-400 md:px-8"><p>© {{ date('Y') }} {{ $portfolio['name'] }}</p><a href="{{ route('home') }}#beranda" class="text-slate-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Kembali ke atas ↑</a></div>
+
+    <div class="relative border-t border-white/10">
+        <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 text-xs text-slate-400 md:px-8">
+            <p>© {{ date('Y') }} {{ $portfolio['name'] }} <span class="mx-1.5 text-white/25">•</span> {{ $portfolio['location'] }}</p>
+            <a href="{{ route('home') }}#beranda" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-medium text-slate-200 transition-colors hover:border-white/35 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                <span>Kembali ke atas</span>
+                <span aria-hidden="true">↑</span>
+            </a>
+        </div>
+    </div>
 </footer>
