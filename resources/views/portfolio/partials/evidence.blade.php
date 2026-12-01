@@ -10,7 +10,7 @@
         </div>
     @else
         <div class="horizontal-track" data-horizontal-track>
-            <div class="horizontal-pin mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-16 md:px-8 md:py-20" data-horizontal-pin>
+            <div class="horizontal-pin mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-12 md:px-8 md:py-14" data-horizontal-pin>
                 <div class="flex flex-wrap items-end justify-between gap-6">
                     <div class="flex max-w-2xl flex-col gap-3">
                         <p class="section-label">{{ __('portfolio.portfolio.label') }}</p>
