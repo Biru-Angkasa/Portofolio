@@ -609,9 +609,12 @@ svg.portfolio-threads path:nth-child(even) {
 }
 
 [data-horizontal-showcase],
-[data-horizontal-showcase] .horizontal-track,
-[data-horizontal-showcase] .horizontal-pin {
+[data-horizontal-showcase] .horizontal-track {
     max-width: 100%;
+    overflow-x: clip;
+}
+
+[data-horizontal-showcase] .horizontal-pin {
     overflow-x: clip;
 }
 
@@ -682,11 +685,11 @@ svg.portfolio-threads path:nth-child(even) {
 
 [data-horizontal-showcase].is-horizontal-pinned .horizontal-pin {
     position: sticky;
-    top: 4.25rem;
-    min-height: calc(100svh - 4.25rem);
+    top: 4.75rem;
+    min-height: calc(100svh - 4.75rem);
     justify-content: center;
-    padding-top: clamp(1rem, 2.4vh, 2rem);
-    padding-bottom: clamp(1rem, 2.4vh, 2rem);
+    padding-top: clamp(0.75rem, 1.8vh, 1.5rem);
+    padding-bottom: clamp(1.25rem, 2.8vh, 2.25rem);
     gap: clamp(0.85rem, 1.8vh, 1.35rem);
 }
 
