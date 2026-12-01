@@ -11,19 +11,19 @@
     @else
         <div class="horizontal-track" data-horizontal-track>
             <div class="horizontal-pin mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-10 md:px-8 md:py-10" data-horizontal-pin>
-                <div class="flex flex-wrap items-end justify-between gap-6">
-                    <div class="flex max-w-2xl flex-col gap-3">
+                <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-6">
+                    <div class="flex max-w-2xl flex-col gap-2 sm:gap-3">
                         <p class="section-label">{{ __('portfolio.portfolio.label') }}</p>
                         <h2 class="section-title">{{ $portfolio['portfolio_title'] }}</h2>
-                        <p class="text-base leading-8 text-soft">{{ $portfolio['portfolio_intro'] }}</p>
+                        <p class="text-xs leading-6 text-soft sm:text-base sm:leading-8">{{ $portfolio['portfolio_intro'] }}</p>
                     </div>
 
                     @if ($works->count() > 1)
-                        <div class="flex items-center gap-4" data-horizontal-controls>
-                            <span class="font-mono text-xs font-medium text-soft" data-horizontal-counter>01 / {{ str_pad((string) $works->count(), 2, '0', STR_PAD_LEFT) }}</span>
-                            <div class="flex items-center gap-2">
-                                <button type="button" data-horizontal-prev aria-label="{{ __('portfolio.portfolio.prev_project_aria') }}" class="inline-flex size-10 items-center justify-center rounded-full border border-line bg-paper text-sm text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">←</button>
-                                <button type="button" data-horizontal-next aria-label="{{ __('portfolio.portfolio.next_project_aria') }}" class="inline-flex size-10 items-center justify-center rounded-full border border-line bg-paper text-sm text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">→</button>
+                        <div class="flex items-center gap-3 sm:gap-4" data-horizontal-controls>
+                            <span class="font-mono text-[11px] font-medium text-soft sm:text-xs" data-horizontal-counter>01 / {{ str_pad((string) $works->count(), 2, '0', STR_PAD_LEFT) }}</span>
+                            <div class="flex items-center gap-1.5 sm:gap-2">
+                                <button type="button" data-horizontal-prev aria-label="{{ __('portfolio.portfolio.prev_project_aria') }}" class="inline-flex size-8 items-center justify-center rounded-full border border-line bg-paper text-xs text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:size-10 sm:text-sm">←</button>
+                                <button type="button" data-horizontal-next aria-label="{{ __('portfolio.portfolio.next_project_aria') }}" class="inline-flex size-8 items-center justify-center rounded-full border border-line bg-paper text-xs text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:size-10 sm:text-sm">→</button>
                             </div>
                         </div>
                     @endif

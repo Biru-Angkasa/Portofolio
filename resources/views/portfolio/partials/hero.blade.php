@@ -8,12 +8,12 @@
         <path d="M-40 320 C 380 40, 640 850, 970 360 S 1290 190, 1480 330" />
     </svg>
     <canvas class="portfolio-threads" data-threads hidden aria-hidden="true"></canvas>
-    <div class="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pt-6 pb-12 md:px-8 md:pt-8 md:pb-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20 lg:pt-10">
-        <div class="hero-copy flex flex-col items-start gap-6">
-            <p class="text-lg font-medium text-accent">{{ $portfolio['greeting'] }}</p>
-            <h1 class="text-[clamp(3.5rem,6.5vw,6rem)] leading-[1.02] font-semibold tracking-[-0.055em]"><span data-tech-text>{{ $portfolio['name'] }}</span><span class="text-accent">.</span></h1>
-            <div class="flex max-w-full flex-col gap-4">
-                <p class="max-w-xl text-xl leading-snug font-medium text-accent sm:text-2xl">{{ $portfolio['role'] }}</p>
+    <div class="mx-auto grid w-full max-w-7xl items-center gap-8 px-5 pt-5 pb-10 sm:gap-12 md:px-8 md:pt-8 md:pb-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20 lg:pt-10">
+        <div class="hero-copy flex flex-col items-start gap-4 sm:gap-6">
+            <p class="text-sm font-medium text-accent sm:text-lg">{{ $portfolio['greeting'] }}</p>
+            <h1 class="text-[clamp(2.5rem,9vw,6rem)] leading-[1.02] font-semibold tracking-[-0.055em]"><span data-tech-text>{{ $portfolio['name'] }}</span><span class="text-accent">.</span></h1>
+            <div class="flex max-w-full flex-col gap-3 sm:gap-4">
+                <p class="max-w-xl text-lg leading-snug font-medium text-accent sm:text-2xl">{{ $portfolio['role'] }}</p>
                 @if ($portfolio['skills'] !== [])
                     <div class="hero-focus" data-rotating>
                         <span class="hero-focus-label">{{ __('portfolio.hero.focus_label') }}</span>
@@ -26,31 +26,31 @@
                     </div>
                 @endif
             </div>
-            <p class="max-w-lg text-base leading-8 text-soft">{{ $portfolio['lead'] }}</p>
-            <div class="flex flex-wrap items-center gap-x-7 gap-y-5 pt-2">
-                <a href="#kontak" class="portfolio-button" data-magnet>{{ __('portfolio.hero.contact_cta') }} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M7 17 17 7M7 7h10v10" /></svg></a>
-                <a href="{{ $cvRoute }}" class="inline-flex items-center gap-3 rounded-xl border border-accent px-5 py-3 text-sm font-semibold text-accent transition-colors hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" download>{{ __('portfolio.hero.download_cv') }} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" /></svg></a>
-                <a href="#tentang" class="inline-flex items-center gap-3 text-sm font-medium text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{{ __('portfolio.hero.explore_more') }} <span aria-hidden="true">↓</span></a>
+            <p class="max-w-lg text-sm leading-7 text-soft sm:text-base sm:leading-8">{{ $portfolio['lead'] }}</p>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-3 pt-1 sm:gap-x-7 sm:gap-y-5 sm:pt-2">
+                <a href="#kontak" class="portfolio-button px-5 py-2.5 text-xs sm:px-6 sm:py-3.5 sm:text-sm" data-magnet>{{ __('portfolio.hero.contact_cta') }} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 sm:size-4"><path d="M7 17 17 7M7 7h10v10" /></svg></a>
+                <a href="{{ $cvRoute }}" class="inline-flex items-center gap-2 rounded-xl border border-accent px-4 py-2.5 text-xs font-semibold text-accent transition-colors hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:gap-3 sm:px-5 sm:py-3 sm:text-sm" download>{{ __('portfolio.hero.download_cv') }} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 sm:size-4"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" /></svg></a>
+                <a href="#tentang" class="inline-flex items-center gap-2 text-xs font-medium text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:gap-3 sm:text-sm">{{ __('portfolio.hero.explore_more') }} <span aria-hidden="true">↓</span></a>
             </div>
         </div>
-        <div class="portfolio-portrait relative mx-auto w-full max-w-md" data-depth>
-            <div class="absolute inset-6 rounded-full bg-[#e6eef9]" data-parallax-speed="0.09" aria-hidden="true"></div>
-            <div class="profile-photo-shape relative flex aspect-square items-center justify-center overflow-hidden border-[12px] border-paper bg-accent" data-parallax-speed="-0.04">
+        <div class="portfolio-portrait relative mx-auto w-full max-w-[15.5rem] sm:max-w-xs lg:max-w-md" data-depth>
+            <div class="absolute inset-4 rounded-full bg-[#e6eef9] sm:inset-6" data-parallax-speed="0.09" aria-hidden="true"></div>
+            <div class="profile-photo-shape relative flex aspect-square items-center justify-center overflow-hidden border-[8px] border-paper bg-accent sm:border-[12px]" data-parallax-speed="-0.04">
                 @if ($profile->photo_path)
                     <img src="{{ $profile->photoUrl() }}" alt="{{ $profile->photo_alt }}" class="h-full w-full object-cover">
                 @else
-                    <span class="text-[7rem] font-semibold tracking-[-0.08em] text-white sm:text-[9rem]" aria-label="{{ __('portfolio.hero.monogram_aria', ['name' => $portfolio['name']]) }}">{{ $portfolio['monogram'] }}</span>
+                    <span class="text-[5rem] font-semibold tracking-[-0.08em] text-white sm:text-[9rem]" aria-label="{{ __('portfolio.hero.monogram_aria', ['name' => $portfolio['name']]) }}">{{ $portfolio['monogram'] }}</span>
                 @endif
             </div>
-            <p class="absolute right-1 bottom-8 max-w-[85%] rounded-2xl border border-line bg-paper px-5 py-4 text-xs font-medium text-accent shadow-sm" data-parallax-speed="-0.11">{{ $portfolio['location'] }}</p>
+            <p class="absolute right-0 bottom-3 max-w-[88%] rounded-xl border border-line bg-paper px-3.5 py-2 text-[11px] font-medium text-accent shadow-sm sm:right-1 sm:bottom-8 sm:rounded-2xl sm:px-5 sm:py-4 sm:text-xs" data-parallax-speed="-0.11">{{ $portfolio['location'] }}</p>
         </div>
     </div>
     @if ($portfolio['highlights'] !== [])
-        <aside class="mx-auto grid w-full max-w-7xl gap-5 px-5 pb-14 sm:grid-cols-2 md:px-8 lg:grid-cols-3 lg:pb-20" aria-label="{{ __('portfolio.hero.highlights_aria') }}">
+        <aside class="mx-auto grid w-full max-w-7xl gap-3 px-5 pb-10 sm:grid-cols-2 sm:gap-5 sm:pb-14 md:px-8 lg:grid-cols-3 lg:pb-20" aria-label="{{ __('portfolio.hero.highlights_aria') }}">
             @foreach ($portfolio['highlights'] as $highlight)
-                <div class="flex items-center gap-5 rounded-2xl bg-wash px-6 py-5">
-                    <p class="text-4xl font-semibold tracking-tight text-accent">{{ $highlight['value'] }}</p>
-                    <div class="flex flex-col gap-1"><p class="text-sm font-semibold">{{ $highlight['label'] }}</p><p class="text-xs text-soft">{{ $highlight['context'] }}</p></div>
+                <div class="flex items-center gap-4 rounded-2xl bg-wash px-4 py-3.5 sm:gap-5 sm:px-6 sm:py-5">
+                    <p class="text-2xl font-semibold tracking-tight text-accent sm:text-4xl">{{ $highlight['value'] }}</p>
+                    <div class="flex flex-col gap-0.5 sm:gap-1"><p class="text-xs font-semibold sm:text-sm">{{ $highlight['label'] }}</p><p class="text-[11px] text-soft sm:text-xs">{{ $highlight['context'] }}</p></div>
                 </div>
             @endforeach
         </aside>

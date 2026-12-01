@@ -51,17 +51,17 @@
 
     <article class="flex flex-col">
         <header class="border-b border-line bg-paper">
-            <div class="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 pt-10 pb-12 md:px-8 md:pt-14 md:pb-16">
-                <a href="{{ $homeRoute }}#bukti" class="w-fit text-sm font-medium text-accent transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+            <div class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 pt-7 pb-9 sm:gap-8 md:px-8 md:pt-14 md:pb-16">
+                <a href="{{ $homeRoute }}#bukti" class="w-fit text-xs font-medium text-accent transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-sm">
                     {{ __('portfolio.work.back_to_portfolio') }}
                 </a>
 
-                <div class="flex flex-col items-start gap-5">
+                <div class="flex flex-col items-start gap-3.5 sm:gap-5">
                     <p class="section-label">
                         {{ $workCategory }}@if ($work->period) · {{ $work->period }}@endif
                     </p>
-                    <h1 class="max-w-4xl text-3xl leading-[1.12] font-semibold tracking-[-0.04em] sm:text-5xl">{{ $workTitle }}</h1>
-                    <p class="max-w-3xl text-base leading-8 text-soft sm:text-lg">{{ $workSummary }}</p>
+                    <h1 class="max-w-4xl text-2xl leading-[1.15] font-semibold tracking-[-0.04em] sm:text-4xl lg:text-5xl">{{ $workTitle }}</h1>
+                    <p class="max-w-3xl text-sm leading-7 text-soft sm:text-lg sm:leading-8">{{ $workSummary }}</p>
                 </div>
 
                 @if ($primaryLink?->url || $technologies !== [])
