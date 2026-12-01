@@ -186,7 +186,7 @@ if (portfolioRoot instanceof HTMLElement) {
         lastOffset = -1;
 
         const headerOffset = getHeaderOffset();
-        const pinHeight = Math.max(pin.offsetHeight, window.innerHeight - headerOffset);
+        const pinHeight = pin.offsetHeight;
         const speedFactor = desktopMedia.matches ? 1 : 0.85;
         scrollableDistance = Math.max(1, Math.round(maxTranslate * speedFactor));
         track.style.height = `${Math.round(pinHeight + scrollableDistance)}px`;
