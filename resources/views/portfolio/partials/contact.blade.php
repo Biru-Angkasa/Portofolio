@@ -18,7 +18,7 @@
     };
 @endphp
 <section id="kontak" class="interactive-section border-t border-line" data-network-background="ripple">
-    <div class="mx-auto w-full max-w-7xl px-5 py-12 md:px-8 md:py-14">
+    <div class="mx-auto w-full max-w-7xl px-5 py-10 md:px-8 md:py-10">
         <div class="overflow-hidden rounded-[2rem] border border-line bg-paper shadow-[0_24px_60px_-34px_rgba(16,39,67,0.16)]">
             <div class="grid lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
                 <div class="flex flex-col justify-between gap-8 p-7 sm:p-10 lg:p-12">

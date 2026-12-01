@@ -1,5 +1,5 @@
 <section id="pendidikan" class="interactive-section border-y border-line bg-wash" data-network-background="nodes">
-    <div class="mx-auto w-full max-w-7xl px-5 py-12 md:px-8 md:py-14">
+    <div class="mx-auto w-full max-w-7xl px-5 py-10 md:px-8 md:py-10">
         <div class="mb-10 flex flex-col gap-4 text-center"><p class="section-label">{{ __('portfolio.education.label') }}</p><h2 class="section-title">{{ $portfolio['education_title'] }}</h2></div>
         <div class="grid gap-6 lg:grid-cols-2">
             <div class="portfolio-card p-6 md:p-8">
