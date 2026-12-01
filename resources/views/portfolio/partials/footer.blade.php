@@ -14,7 +14,7 @@
                 </div>
 
                 <p class="max-w-sm text-sm leading-7 text-slate-300">
-                    Infrastruktur jaringan, konfigurasi MikroTik, L1/L2 technical support, fiber optic FTTH/ODP, serta implementasi solusi digital berbantuan AI.
+                    {{ __('portfolio.footer.tagline') }}
                 </p>
 
                 <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300">
@@ -36,10 +36,10 @@
             </div>
 
             <div class="flex flex-col items-start gap-4">
-                <h2 class="text-[11px] font-semibold tracking-[0.18em] text-slate-400 uppercase">Jelajahi</h2>
-                <nav aria-label="Navigasi footer" class="grid w-full max-w-xs grid-cols-2 gap-x-6 gap-y-2.5">
+                <h2 class="text-[11px] font-semibold tracking-[0.18em] text-slate-400 uppercase">{{ __('portfolio.footer.explore') }}</h2>
+                <nav aria-label="{{ __('portfolio.footer_nav_aria') }}" class="grid w-full max-w-xs grid-cols-2 gap-x-6 gap-y-2.5">
                     @foreach ($navigation as $key => $menu)
-                        <a href="{{ route('home') }}#{{ $key === 'portofolio' ? 'bukti' : $key }}" class="group inline-flex items-center gap-1.5 text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        <a href="{{ $homeRoute }}#{{ $key === 'portofolio' ? 'bukti' : $key }}" class="group inline-flex items-center gap-1.5 text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                             <span class="h-px w-2 bg-white/25 transition-all group-hover:w-3 group-hover:bg-sky-300" aria-hidden="true"></span>
                             <span>{{ $menu['label'] }}</span>
                         </a>
@@ -49,7 +49,7 @@
 
             <div class="flex flex-col items-start gap-5">
                 <div class="flex flex-col gap-3">
-                    <h2 class="text-[11px] font-semibold tracking-[0.18em] text-slate-400 uppercase">Terhubung</h2>
+                    <h2 class="text-[11px] font-semibold tracking-[0.18em] text-slate-400 uppercase">{{ __('portfolio.footer.connect') }}</h2>
                     <div class="flex flex-wrap gap-2.5">
                         @include('portfolio.partials.social-links', ['socials' => $portfolio['socials'], 'variant' => 'dark'])
                     </div>
@@ -57,11 +57,11 @@
 
                 <div class="flex w-full items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5">
                     <div class="min-w-0">
-                        <p class="text-xs font-semibold text-white">Ringkasan cepat</p>
-                        <p class="mt-0.5 text-xs text-slate-400">CV terbaru format PDF</p>
+                        <p class="text-xs font-semibold text-white">{{ __('portfolio.footer.quick_summary') }}</p>
+                        <p class="mt-0.5 text-xs text-slate-400">{{ __('portfolio.footer.latest_cv_pdf') }}</p>
                     </div>
-                    <a href="{{ route('cv.download') }}" download class="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-white/40 hover:bg-white hover:text-[#0b1c33] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-                        <span>Unduh CV</span>
+                    <a href="{{ $cvRoute }}" download class="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-white/40 hover:bg-white hover:text-[#0b1c33] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        <span>{{ __('portfolio.footer.download_cv') }}</span>
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" /></svg>
                     </a>
                 </div>
@@ -72,8 +72,8 @@
     <div class="relative border-t border-white/10">
         <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 text-xs text-slate-400 md:px-8">
             <p>© {{ date('Y') }} {{ $portfolio['name'] }} <span class="mx-1.5 text-white/25">•</span> {{ $portfolio['location'] }}</p>
-            <a href="{{ route('home') }}#beranda" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-medium text-slate-200 transition-colors hover:border-white/35 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-                <span>Kembali ke atas</span>
+            <a href="{{ $homeRoute }}#beranda" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-medium text-slate-200 transition-colors hover:border-white/35 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                <span>{{ __('portfolio.footer.back_to_top') }}</span>
                 <span aria-hidden="true">↑</span>
             </a>
         </div>

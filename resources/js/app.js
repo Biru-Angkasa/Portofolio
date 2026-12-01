@@ -170,9 +170,9 @@ document.querySelectorAll('[data-copy-email]').forEach((button) => {
                 helper.remove();
             }
 
-            button.textContent = 'Email disalin';
+            button.textContent = button.getAttribute('data-copy-email-copied') || 'Email disalin';
             if (copyEmailStatus) {
-                copyEmailStatus.textContent = `Alamat email ${email} disalin ke papan klip.`;
+                copyEmailStatus.textContent = button.getAttribute('data-copy-email-status-text') || `Alamat email ${email} disalin ke papan klip.`;
             }
 
             window.clearTimeout(timerId);
@@ -181,7 +181,7 @@ document.querySelectorAll('[data-copy-email]').forEach((button) => {
             }, 2200);
         } catch {
             if (copyEmailStatus) {
-                copyEmailStatus.textContent = `Salin manual alamat email: ${email}`;
+                copyEmailStatus.textContent = button.getAttribute('data-copy-email-fallback-text') || `Salin manual alamat email: ${email}`;
             }
         }
     });

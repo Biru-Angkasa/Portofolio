@@ -1,7 +1,7 @@
 <section id="pengalaman" class="interactive-section" data-network-background="grid" data-pinned-experience>
     <div class="mx-auto grid w-full max-w-7xl items-start gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
         <div class="flex flex-col items-start gap-5 lg:sticky lg:top-28 lg:self-start">
-            <p class="section-label">Pengalaman</p>
+            <p class="section-label">{{ __('portfolio.experience.label') }}</p>
             <h2 class="section-title">{{ $portfolio['experience_title'] }}</h2>
             @if (count($portfolio['experiences']) > 1)
                 <div class="hidden w-full max-w-xs flex-col gap-3 pt-4 lg:flex" data-experience-hud aria-hidden="true">
@@ -31,7 +31,7 @@
                     </div>
                 </li>
             @empty
-                <li class="text-sm text-soft">Pengalaman akan ditambahkan.</li>
+                <li class="text-sm text-soft">{{ __('portfolio.experience.empty') }}</li>
             @endforelse
         </ol>
     </div>

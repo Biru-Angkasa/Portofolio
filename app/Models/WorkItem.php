@@ -52,27 +52,48 @@ class WorkItem extends Model
         $query->where('status', WorkStatus::Published);
     }
 
-    public function detailUrl(): string
+    public function detailUrl(?string $locale = null): string
     {
+        $activeLocale = $locale ?? 'id';
         $slug = Str::slug($this->title);
+        $routeName = $activeLocale === 'en' ? 'en.work.show' : 'work.show';
 
-        return route('work.show', $slug !== '' ? ['workItem' => $this, 'slug' => $slug] : $this);
+        return route($routeName, $slug !== '' ? ['workItem' => $this, 'slug' => $slug] : $this);
+    }
+
+    public function localized(string $field, ?string $locale = null): ?string
+    {
+        $activeLocale = $locale ?? 'id';
+
+        if ($activeLocale === 'en') {
+            $translated = config('portfolio_en.works')[$this->title][$field] ?? null;
+
+            if (is_string($translated) && $translated !== '') {
+                return $translated;
+            }
+        }
+
+        $value = $this->getAttribute($field);
+
+        return is_string($value) ? $value : null;
     }
 
     /**
      * @return list<string>
      */
-    public function technologies(): array
+    public function technologies(?string $locale = null): array
     {
-        if (! is_string($this->caption) || $this->caption === '') {
+        $caption = $this->localized('caption', $locale ?? 'id');
+
+        if (! is_string($caption) || $caption === '') {
             return [];
         }
 
-        if (! preg_match('/(?:Teknologi yang digunakan:|Dibangun menggunakan)\s*(.+?)(?:\.(?:\s|$)|$)/iu', $this->caption, $matches)) {
+        if (! preg_match('/(?:Teknologi yang digunakan:|Dibangun menggunakan|Built with|Stack:)\s*(.+?)(?:\.(?:\s|$)|$)/iu', $caption, $matches)) {
             return [];
         }
 
-        $items = preg_split('/\s*,\s*(?:dan\s+)?|\s+dan\s+/iu', trim($matches[1])) ?: [];
+        $items = preg_split('/\s*,\s*(?:dan\s+|and\s+)?|\s+(?:dan|and)\s+/iu', trim($matches[1])) ?: [];
 
         return array_values(array_filter(array_map('trim', $items), fn (string $item): bool => $item !== ''));
     }

@@ -14,8 +14,19 @@ class CvDownloadController extends Controller
      */
     public function __invoke(): BinaryFileResponse|StreamedResponse
     {
+        $locale = request()->attributes->get('portfolio_locale') === 'en' ? 'en' : 'id';
         $profile = SiteProfile::current();
-        $filename = $profile->cvDownloadName();
+        $filename = $profile->cvDownloadName($locale);
+
+        if ($locale === 'en') {
+            $englishPath = public_path('Tian-Maysa-CV-EN.pdf');
+
+            if (is_file($englishPath)) {
+                return response()->download($englishPath, $filename, [
+                    'Content-Type' => 'application/pdf',
+                ]);
+            }
+        }
 
         if ($profile->hasCustomCv()) {
             return Storage::disk('local')->download($profile->cv_path, $filename, [

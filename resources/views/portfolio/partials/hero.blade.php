@@ -16,7 +16,7 @@
                 <p class="max-w-xl text-xl leading-snug font-medium text-accent sm:text-2xl">{{ $portfolio['role'] }}</p>
                 @if ($portfolio['skills'] !== [])
                     <div class="hero-focus" data-rotating>
-                        <span class="hero-focus-label">Fokus di</span>
+                        <span class="hero-focus-label">{{ __('portfolio.hero.focus_label') }}</span>
                         <span class="sr-only">{{ implode(', ', array_column(array_slice($portfolio['skills'], 0, 3), 'name')) }}</span>
                         <span class="rotating-text" aria-hidden="true">
                             @foreach (array_slice($portfolio['skills'], 0, 3) as $skill)
@@ -28,9 +28,9 @@
             </div>
             <p class="max-w-lg text-base leading-8 text-soft">{{ $portfolio['lead'] }}</p>
             <div class="flex flex-wrap items-center gap-x-7 gap-y-5 pt-2">
-                <a href="#kontak" class="portfolio-button" data-magnet>Hubungi saya <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M7 17 17 7M7 7h10v10" /></svg></a>
-                <a href="{{ route('cv.download') }}" class="inline-flex items-center gap-3 rounded-xl border border-accent px-5 py-3 text-sm font-semibold text-accent transition-colors hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" download>Unduh CV <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" /></svg></a>
-                <a href="#tentang" class="inline-flex items-center gap-3 text-sm font-medium text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">Kenali lebih dekat <span aria-hidden="true">↓</span></a>
+                <a href="#kontak" class="portfolio-button" data-magnet>{{ __('portfolio.hero.contact_cta') }} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M7 17 17 7M7 7h10v10" /></svg></a>
+                <a href="{{ $cvRoute }}" class="inline-flex items-center gap-3 rounded-xl border border-accent px-5 py-3 text-sm font-semibold text-accent transition-colors hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" download>{{ __('portfolio.hero.download_cv') }} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" /></svg></a>
+                <a href="#tentang" class="inline-flex items-center gap-3 text-sm font-medium text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{{ __('portfolio.hero.explore_more') }} <span aria-hidden="true">↓</span></a>
             </div>
         </div>
         <div class="portfolio-portrait relative mx-auto w-full max-w-md" data-depth>
@@ -39,14 +39,14 @@
                 @if ($profile->photo_path)
                     <img src="{{ $profile->photoUrl() }}" alt="{{ $profile->photo_alt }}" class="h-full w-full object-cover">
                 @else
-                    <span class="text-[7rem] font-semibold tracking-[-0.08em] text-white sm:text-[9rem]" aria-label="Monogram {{ $portfolio['name'] }}">{{ $portfolio['monogram'] }}</span>
+                    <span class="text-[7rem] font-semibold tracking-[-0.08em] text-white sm:text-[9rem]" aria-label="{{ __('portfolio.hero.monogram_aria', ['name' => $portfolio['name']]) }}">{{ $portfolio['monogram'] }}</span>
                 @endif
             </div>
             <p class="absolute right-1 bottom-8 max-w-[85%] rounded-2xl border border-line bg-paper px-5 py-4 text-xs font-medium text-accent shadow-sm" data-parallax-speed="-0.11">{{ $portfolio['location'] }}</p>
         </div>
     </div>
     @if ($portfolio['highlights'] !== [])
-        <aside class="mx-auto grid w-full max-w-7xl gap-5 px-5 pb-14 sm:grid-cols-2 md:px-8 lg:grid-cols-3 lg:pb-20" aria-label="Ringkasan pengalaman">
+        <aside class="mx-auto grid w-full max-w-7xl gap-5 px-5 pb-14 sm:grid-cols-2 md:px-8 lg:grid-cols-3 lg:pb-20" aria-label="{{ __('portfolio.hero.highlights_aria') }}">
             @foreach ($portfolio['highlights'] as $highlight)
                 <div class="flex items-center gap-5 rounded-2xl bg-wash px-6 py-5">
                     <p class="text-4xl font-semibold tracking-tight text-accent">{{ $highlight['value'] }}</p>

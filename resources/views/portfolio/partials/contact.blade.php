@@ -4,7 +4,7 @@
         $url = (string) ($social['url'] ?? '');
 
         if ($platform === 'whatsapp') {
-            return 'Pesan langsung & respon cepat';
+            return __('portfolio.contact.whatsapp_meta');
         }
 
         $host = preg_replace('/^www\./i', '', (string) parse_url($url, PHP_URL_HOST));
@@ -25,11 +25,11 @@
                     <div class="flex flex-col items-start gap-5">
                         <div class="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-line bg-wash px-3.5 py-1.5 text-xs font-medium text-ink">
                             <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-                            <span>Terbuka untuk diskusi teknis &amp; peluang kerja</span>
+                            <span>{{ __('portfolio.contact.availability') }}</span>
                         </div>
 
                         <div class="flex flex-col gap-3">
-                            <p class="section-label">Kontak</p>
+                            <p class="section-label">{{ __('portfolio.contact.label') }}</p>
                             <h2 class="text-3xl leading-[1.12] font-semibold tracking-[-0.04em] text-ink sm:text-4xl lg:text-[3rem]">{{ $portfolio['contact_title'] }}</h2>
                             <p class="max-w-lg text-base leading-8 text-soft">{{ $portfolio['contact_intro'] }}</p>
                         </div>
@@ -45,17 +45,24 @@
                                     </svg>
                                 </span>
                                 <div class="min-w-0 flex-1">
-                                    <p class="text-[11px] font-semibold tracking-[0.14em] text-soft uppercase">Email langsung</p>
+                                    <p class="text-[11px] font-semibold tracking-[0.14em] text-soft uppercase">{{ __('portfolio.contact.direct_email') }}</p>
                                     <a href="mailto:{{ $portfolio['email'] }}" class="mt-0.5 block text-base font-semibold break-all text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg">{{ $portfolio['email'] }}</a>
                                 </div>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-3">
                                 <a href="mailto:{{ $portfolio['email'] }}" class="portfolio-button px-5 py-2.5 text-sm" data-magnet>
-                                    <span>Kirim email</span>
+                                    <span>{{ __('portfolio.contact.send_email') }}</span>
                                     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M7 17 17 7M7 7h10v10" /></svg>
                                 </a>
-                                <button type="button" data-copy-email="{{ $portfolio['email'] }}" class="inline-flex items-center justify-center rounded-full border border-line bg-paper px-5 py-2.5 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">Salin email</button>
+                                <button
+                                    type="button"
+                                    data-copy-email="{{ $portfolio['email'] }}"
+                                    data-copy-email-copied="{{ __('portfolio.contact.email_copied') }}"
+                                    data-copy-email-status-text="{{ __('portfolio.contact.email_copied_status', ['email' => $portfolio['email']]) }}"
+                                    data-copy-email-fallback-text="{{ __('portfolio.contact.email_copy_fallback', ['email' => $portfolio['email']]) }}"
+                                    class="inline-flex items-center justify-center rounded-full border border-line bg-paper px-5 py-2.5 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                                >{{ __('portfolio.contact.copy_email') }}</button>
                             </div>
                             <span class="sr-only" aria-live="polite" data-copy-email-status></span>
                         </div>
@@ -68,8 +75,8 @@
                                 </svg>
                                 <span>{{ $portfolio['location'] }}</span>
                             </span>
-                            <a href="{{ route('cv.download') }}" download class="inline-flex items-center gap-2 font-semibold text-accent transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                                <span>Unduh CV (PDF)</span>
+                            <a href="{{ $cvRoute }}" download class="inline-flex items-center gap-2 font-semibold text-accent transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                                <span>{{ __('portfolio.contact.download_cv_pdf') }}</span>
                                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" /></svg>
                             </a>
                         </div>
@@ -80,8 +87,8 @@
                     <div class="pointer-events-none absolute inset-0 opacity-25" style="background-image: radial-gradient(circle at 100% 0%, rgba(125, 179, 255, 0.35), transparent 52%), radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px); background-size: 100% 100%, 22px 22px;" aria-hidden="true"></div>
 
                     <div class="relative flex flex-col gap-2">
-                        <p class="text-xs font-semibold tracking-[0.16em] text-slate-300 uppercase">Kanal langsung</p>
-                        <p class="text-lg font-semibold tracking-tight text-white">Pilih platform yang paling nyaman untuk terhubung.</p>
+                        <p class="text-xs font-semibold tracking-[0.16em] text-slate-300 uppercase">{{ __('portfolio.contact.direct_channels') }}</p>
+                        <p class="text-lg font-semibold tracking-tight text-white">{{ __('portfolio.contact.channels_subtitle') }}</p>
                     </div>
 
                     <div class="relative flex flex-col gap-3">
@@ -112,7 +119,7 @@
 
                     <div class="relative flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-5 text-xs text-slate-300">
                         <span>{{ $portfolio['role'] }}</span>
-                        <span class="text-slate-400">On-site &amp; Remote Support</span>
+                        <span class="text-slate-400">{{ __('portfolio.contact.support_mode') }}</span>
                     </div>
                 </div>
             </div>

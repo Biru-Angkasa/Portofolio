@@ -3,20 +3,22 @@
 @section('structured-data')
     @php
         $workImage = $work->media->first(fn ($media): bool => $media->kind === \App\MediaKind::Image)?->fileUrl();
-        $workTechnologies = $work->technologies();
+        $workTechnologies = $work->technologies($locale);
+        $workTitle = $work->localized('title', $locale);
+        $workSummary = $work->localized('summary', $locale);
         $workSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'CreativeWork',
-            'name' => $work->title,
-            'description' => $work->summary,
-            'url' => $work->detailUrl(),
-            'inLanguage' => 'id-ID',
+            'name' => $workTitle,
+            'description' => $workSummary,
+            'url' => $work->detailUrl($locale),
+            'inLanguage' => $locale === 'en' ? 'en-US' : 'id-ID',
             'dateModified' => $work->updated_at?->toAtomString(),
             'author' => [
                 '@type' => 'Person',
                 '@id' => route('home').'#person',
                 'name' => $portfolio['name'],
-                'url' => route('home'),
+                'url' => $homeRoute,
             ],
         ];
 
@@ -38,22 +40,28 @@
         $links = $work->media->filter(fn ($media): bool => $media->kind === \App\MediaKind::Link)->values();
         $primaryLink = $links->first();
         $remainingLinks = $links->slice(1);
-        $technologies = $work->technologies();
+        $technologies = $work->technologies($locale);
+        $workTitle = $work->localized('title', $locale);
+        $workCategory = $work->localized('category', $locale);
+        $workSummary = $work->localized('summary', $locale);
+        $workRole = $work->localized('role', $locale);
+        $workCaption = $work->localized('caption', $locale);
+        $workOutcome = $work->localized('outcome', $locale);
     @endphp
 
     <article class="flex flex-col">
         <header class="border-b border-line bg-paper">
             <div class="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 pt-10 pb-12 md:px-8 md:pt-14 md:pb-16">
-                <a href="{{ route('home') }}#bukti" class="w-fit text-sm font-medium text-accent transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                    ← Kembali ke portofolio
+                <a href="{{ $homeRoute }}#bukti" class="w-fit text-sm font-medium text-accent transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                    {{ __('portfolio.work.back_to_portfolio') }}
                 </a>
 
                 <div class="flex flex-col items-start gap-5">
                     <p class="section-label">
-                        {{ $work->category }}@if ($work->period) · {{ $work->period }}@endif
+                        {{ $workCategory }}@if ($work->period) · {{ $work->period }}@endif
                     </p>
-                    <h1 class="max-w-4xl text-3xl leading-[1.12] font-semibold tracking-[-0.04em] sm:text-5xl">{{ $work->title }}</h1>
-                    <p class="max-w-3xl text-base leading-8 text-soft sm:text-lg">{{ $work->summary }}</p>
+                    <h1 class="max-w-4xl text-3xl leading-[1.12] font-semibold tracking-[-0.04em] sm:text-5xl">{{ $workTitle }}</h1>
+                    <p class="max-w-3xl text-base leading-8 text-soft sm:text-lg">{{ $workSummary }}</p>
                 </div>
 
                 @if ($primaryLink?->url || $technologies !== [])
@@ -66,8 +74,8 @@
                         @endif
 
                         @if ($technologies !== [])
-                            <div class="flex flex-wrap items-center gap-2" aria-label="Teknologi">
-                                <span class="mr-1 text-xs font-medium text-soft">Teknologi:</span>
+                            <div class="flex flex-wrap items-center gap-2" aria-label="{{ __('portfolio.work.technologies_aria') }}">
+                                <span class="mr-1 text-xs font-medium text-soft">{{ __('portfolio.work.technologies_label') }}</span>
                                 @foreach ($technologies as $technology)
                                     <span class="rounded-md border border-line bg-wash px-2.5 py-1 text-xs font-medium text-ink">{{ $technology }}</span>
                                 @endforeach
@@ -79,21 +87,21 @@
         </header>
 
         <div class="mx-auto flex w-full max-w-5xl flex-col gap-12 px-5 py-12 md:px-8 md:py-16">
-            <section class="flex flex-col divide-y divide-line border-y border-line" aria-label="Ringkasan pengerjaan">
+            <section class="flex flex-col divide-y divide-line border-y border-line" aria-label="{{ __('portfolio.work.summary_aria') }}">
                 <div class="grid gap-3 py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10">
-                    <h2 class="section-label">Yang dikerjakan</h2>
+                    <h2 class="section-label">{{ __('portfolio.work.role_heading') }}</h2>
                     <div class="flex flex-col gap-3">
-                        <p class="text-base leading-8 font-medium text-ink sm:text-lg">{{ $work->role }}</p>
-                        @if ($work->caption)
-                            <p class="text-sm leading-7 text-soft sm:text-base">{{ $work->caption }}</p>
+                        <p class="text-base leading-8 font-medium text-ink sm:text-lg">{{ $workRole }}</p>
+                        @if ($workCaption)
+                            <p class="text-sm leading-7 text-soft sm:text-base">{{ $workCaption }}</p>
                         @endif
                     </div>
                 </div>
 
-                @if ($work->outcome)
+                @if ($workOutcome)
                     <div class="grid gap-3 py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10">
-                        <h2 class="section-label">Hasil proyek</h2>
-                        <p class="text-base leading-8 text-ink sm:text-lg">{{ $work->outcome }}</p>
+                        <h2 class="section-label">{{ __('portfolio.work.outcome_heading') }}</h2>
+                        <p class="text-base leading-8 text-ink sm:text-lg">{{ $workOutcome }}</p>
                     </div>
                 @endif
             </section>
@@ -102,9 +110,9 @@
                 @php($featuredImage = $images->first())
                 @php($remainingImages = $images->slice(1))
 
-                <section id="dokumentasi" class="flex flex-col gap-8" aria-label="Dokumentasi">
+                <section id="dokumentasi" class="flex flex-col gap-8" aria-label="{{ __('portfolio.work.docs_aria') }}">
                     <figure class="flex flex-col gap-3">
-                        <button type="button" data-lightbox-open data-lightbox-src="{{ $featuredImage->fileUrl() }}" data-lightbox-alt="{{ $featuredImage->label }}" data-lightbox-caption="{{ $featuredImage->caption ?? '' }}" aria-label="Perbesar {{ $featuredImage->label }}" class="group block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-wash/40 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                        <button type="button" data-lightbox-open data-lightbox-src="{{ $featuredImage->fileUrl() }}" data-lightbox-alt="{{ $featuredImage->label }}" data-lightbox-caption="{{ $featuredImage->caption ?? '' }}" aria-label="{{ __('portfolio.work.zoom_aria', ['label' => $featuredImage->label]) }}" class="group block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-wash/40 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
                             <img src="{{ $featuredImage->fileUrl() }}" alt="{{ $featuredImage->label }}" class="max-h-[36rem] w-full object-contain">
                         </button>
                         <figcaption class="flex flex-col gap-1 text-sm leading-relaxed">
@@ -119,7 +127,7 @@
                         <div class="grid gap-8 md:grid-cols-2">
                             @foreach ($remainingImages as $media)
                                 <figure class="flex flex-col gap-3">
-                                    <button type="button" data-lightbox-open data-lightbox-src="{{ $media->fileUrl() }}" data-lightbox-alt="{{ $media->label }}" data-lightbox-caption="{{ $media->caption ?? '' }}" aria-label="Perbesar {{ $media->label }}" class="group block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-wash/40 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                                    <button type="button" data-lightbox-open data-lightbox-src="{{ $media->fileUrl() }}" data-lightbox-alt="{{ $media->label }}" data-lightbox-caption="{{ $media->caption ?? '' }}" aria-label="{{ __('portfolio.work.zoom_aria', ['label' => $media->label]) }}" class="group block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-wash/40 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
                                         <img src="{{ $media->fileUrl() }}" alt="{{ $media->label }}" loading="lazy" class="aspect-[16/10] w-full object-cover">
                                     </button>
                                     <figcaption class="flex flex-col gap-1 text-sm leading-relaxed">
@@ -136,8 +144,8 @@
             @endif
 
             @if ($pdfs->isNotEmpty() || $remainingLinks->isNotEmpty())
-                <section class="flex flex-col gap-4 border-t border-line pt-8" aria-label="Lampiran tambahan">
-                    <h2 class="section-label">Lampiran</h2>
+                <section class="flex flex-col gap-4 border-t border-line pt-8" aria-label="{{ __('portfolio.work.attachments_aria') }}">
+                    <h2 class="section-label">{{ __('portfolio.work.attachments_heading') }}</h2>
                     <div class="flex flex-col divide-y divide-line">
                         @foreach ($remainingLinks as $media)
                             <div class="flex flex-wrap items-center justify-between gap-4 py-4">
@@ -147,7 +155,7 @@
                                         <p class="text-sm text-soft">{{ $media->caption }}</p>
                                     @endif
                                 </div>
-                                <a href="{{ $media->url }}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">Buka tautan ↗</a>
+                                <a href="{{ $media->url }}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{{ __('portfolio.work.open_link') }}</a>
                             </div>
                         @endforeach
 
@@ -160,8 +168,8 @@
                                     @endif
                                 </div>
                                 <div class="flex flex-wrap gap-3 text-xs font-semibold">
-                                    <a href="{{ $media->fileUrl() }}" target="_blank" rel="noopener noreferrer" class="rounded-full bg-accent px-4 py-2 text-white hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">Buka PDF ↗</a>
-                                    <a href="{{ $media->fileUrl() }}" download class="rounded-full border border-line px-4 py-2 text-ink hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">Unduh PDF</a>
+                                    <a href="{{ $media->fileUrl() }}" target="_blank" rel="noopener noreferrer" class="rounded-full bg-accent px-4 py-2 text-white hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{{ __('portfolio.work.open_pdf') }}</a>
+                                    <a href="{{ $media->fileUrl() }}" download class="rounded-full border border-line px-4 py-2 text-ink hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{{ __('portfolio.work.download_pdf') }}</a>
                                 </div>
                             </div>
                         @endforeach
@@ -171,11 +179,11 @@
         </div>
 
         @if ($otherWorks->isNotEmpty())
-            <section class="border-t border-line bg-wash" aria-label="Proyek lainnya">
+            <section class="border-t border-line bg-wash" aria-label="{{ __('portfolio.work.more_aria') }}">
                 <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-14 md:px-8 md:py-20">
                     <div class="flex flex-wrap items-end justify-between gap-4">
-                        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Proyek & solusi lainnya</h2>
-                        <a href="{{ route('home') }}#bukti" class="text-sm font-semibold text-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">Lihat semua →</a>
+                        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">{{ __('portfolio.work.more_heading') }}</h2>
+                        <a href="{{ $homeRoute }}#bukti" class="text-sm font-semibold text-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{{ __('portfolio.work.view_all') }}</a>
                     </div>
                     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                         @foreach ($otherWorks as $otherWork)
@@ -190,7 +198,7 @@
     <dialog data-lightbox-dialog class="m-auto max-h-[92vh] w-[min(94vw,68rem)] rounded-2xl border border-line bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/75 backdrop:backdrop-blur-xs">
         <div class="flex items-center justify-between gap-4 border-b border-line bg-wash px-5 py-3.5">
             <p data-lightbox-title class="text-sm font-semibold text-ink"></p>
-            <button type="button" data-lightbox-close class="rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Tutup ✕</button>
+            <button type="button" data-lightbox-close class="rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{{ __('portfolio.work.close') }}</button>
         </div>
         <div class="flex flex-col bg-paper">
             <img data-lightbox-image src="" alt="" class="max-h-[75vh] w-full bg-wash/40 object-contain">

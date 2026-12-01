@@ -14,11 +14,12 @@ class WorkController extends Controller
     {
         abort_unless($workItem->status === WorkStatus::Published, 404);
 
+        $locale = request()->attributes->get('portfolio_locale') === 'en' ? 'en' : 'id';
         $workItem->load('media');
         $profile = SiteProfile::current();
-        $portfolio = $profile->portfolio();
-        $portfolio['meta']['title'] = $workItem->title.' — '.$portfolio['name'];
-        $portfolio['meta']['description'] = $workItem->summary;
+        $portfolio = $profile->portfolio($locale);
+        $portfolio['meta']['title'] = $workItem->localized('title', $locale).' — '.$portfolio['name'];
+        $portfolio['meta']['description'] = $workItem->localized('summary', $locale);
         $coverImage = $workItem->media->first(fn ($media): bool => $media->kind === MediaKind::Image)?->fileUrl();
 
         $otherWorks = WorkItem::query()
@@ -35,7 +36,7 @@ class WorkController extends Controller
             'profile' => $profile,
             'work' => $workItem,
             'otherWorks' => $otherWorks,
-            'canonicalUrl' => $workItem->detailUrl(),
+            'canonicalUrl' => $workItem->detailUrl($locale),
             'robots' => 'index, follow',
             'ogImage' => $coverImage ?? $profile->photoUrl(),
         ]);

@@ -16,17 +16,50 @@ class SiteProfile extends Model
     }
 
     /** @return array<string, mixed> */
-    public function portfolio(): array
+    public function portfolio(?string $locale = null): array
     {
+        $activeLocale = $locale ?? 'id';
         $portfolio = array_replace(config('portfolio'), $this->content ?? []);
+
+        if ($activeLocale === 'en') {
+            $english = config('portfolio_en', []);
+            $existingEducation = collect($portfolio['education'] ?? [])->keyBy('institution');
+
+            if (isset($english['education']) && is_array($english['education'])) {
+                $english['education'] = array_map(function (array $item) use ($existingEducation): array {
+                    $saved = $existingEducation->get($item['institution'] ?? '');
+
+                    if (is_array($saved)) {
+                        if (! empty($saved['logo_path'])) {
+                            $item['logo_path'] = $saved['logo_path'];
+                        }
+
+                        if (! empty($saved['url'])) {
+                            $item['url'] = $saved['url'];
+                        }
+                    }
+
+                    return $item;
+                }, $english['education']);
+            }
+
+            $portfolio = array_replace($portfolio, array_diff_key($english, array_flip(['works', 'meta'])));
+        }
+
         $portfolio['socials'] = array_map(fn (array $social): array => [
             ...$social,
             'platform' => $this->socialPlatform($social),
         ], $portfolio['socials']);
-        $portfolio['meta'] = [
-            'title' => 'Web Portofolio '.$portfolio['name'].' — '.$portfolio['role'],
-            'description' => $portfolio['role'].' di Jakarta. Berpengalaman di konfigurasi MikroTik, fiber optic FTTH/ODP, L1/L2 support, dan implementasi solusi digital berbantuan AI.',
-        ];
+
+        $portfolio['meta'] = $activeLocale === 'en'
+            ? [
+                'title' => $portfolio['name'].' Portfolio — '.$portfolio['role'],
+                'description' => $portfolio['role'].' in Jakarta. Experienced in MikroTik configuration, FTTH/ODP fiber optics, L1/L2 technical support, and AI-assisted digital solutions.',
+            ]
+            : [
+                'title' => 'Web Portofolio '.$portfolio['name'].' — '.$portfolio['role'],
+                'description' => $portfolio['role'].' di Jakarta. Berpengalaman di konfigurasi MikroTik, fiber optic FTTH/ODP, L1/L2 support, dan implementasi solusi digital berbantuan AI.',
+            ];
 
         return $portfolio;
     }
@@ -84,11 +117,13 @@ class SiteProfile extends Model
         return is_string($this->cv_path) && Storage::disk('local')->exists($this->cv_path);
     }
 
-    public function cvDownloadName(): string
+    public function cvDownloadName(?string $locale = null): string
     {
-        $name = trim((string) ($this->portfolio()['name'] ?? 'Tian Maysa'));
+        $activeLocale = $locale ?? 'id';
+        $name = trim((string) ($this->portfolio($activeLocale)['name'] ?? 'Tian Maysa'));
         $sanitized = trim((string) preg_replace('/[^A-Za-z0-9]+/', '-', $name), '-');
+        $suffix = $activeLocale === 'en' ? '-CV-EN.pdf' : '-CV.pdf';
 
-        return ($sanitized !== '' ? $sanitized : 'Portfolio').'-CV.pdf';
+        return ($sanitized !== '' ? $sanitized : 'Portfolio').$suffix;
     }
 }

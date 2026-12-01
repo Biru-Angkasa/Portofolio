@@ -69,10 +69,10 @@
     $structuredData = [
         '@context' => 'https://schema.org',
         '@type' => 'ProfilePage',
-        '@id' => route('home').'#profile',
-        'url' => route('home'),
+        '@id' => $homeRoute.'#profile',
+        'url' => $homeRoute,
         'name' => $portfolio['meta']['title'],
-        'inLanguage' => 'id-ID',
+        'inLanguage' => $locale === 'en' ? 'en-US' : 'id-ID',
         'mainEntity' => $person,
     ];
 @endphp

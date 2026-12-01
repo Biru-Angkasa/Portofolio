@@ -19,10 +19,12 @@ class PortfolioController extends Controller
             ->limit(7)
             ->get(['id', 'title', 'category', 'excerpt', 'cover_path', 'created_at']);
 
+        $locale = request()->attributes->get('portfolio_locale') === 'en' ? 'en' : 'id';
+
         return view('portfolio.show', [
-            'portfolio' => $profile->portfolio(),
+            'portfolio' => $profile->portfolio($locale),
             'profile' => $profile,
-            'canonicalUrl' => route('home'),
+            'canonicalUrl' => $locale === 'en' ? route('en.home') : route('home'),
             'posts' => $recentPosts->take(6),
             'hasMorePosts' => $recentPosts->count() > 6,
             'works' => WorkItem::query()

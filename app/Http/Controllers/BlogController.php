@@ -12,8 +12,9 @@ class BlogController extends Controller
 {
     public function index(Request $request): View
     {
+        $locale = request()->attributes->get('portfolio_locale') === 'en' ? 'en' : 'id';
         $profile = SiteProfile::current();
-        $portfolio = $profile->portfolio();
+        $portfolio = $profile->portfolio($locale);
         $rawCategory = $request->query('kategori');
         $activeCategory = is_string($rawCategory) ? trim($rawCategory) : '';
 
@@ -33,6 +34,7 @@ class BlogController extends Controller
 
         $portfolio['meta']['title'] = 'Blog — '.$portfolio['name'];
         $portfolio['meta']['description'] = $portfolio['blog_intro'];
+        $blogIndexRouteName = $locale === 'en' ? 'en.blog.index' : 'blog.index';
 
         return view('portfolio.blog-index', [
             'posts' => $posts,
@@ -41,7 +43,7 @@ class BlogController extends Controller
             'profile' => $profile,
             'portfolio' => $portfolio,
             'robots' => ($posts->isEmpty() && $activeCategory === '') ? 'noindex, follow' : 'index, follow',
-            'canonicalUrl' => $activeCategory !== '' ? route('blog.index', ['kategori' => $activeCategory]) : route('blog.index'),
+            'canonicalUrl' => $activeCategory !== '' ? route($blogIndexRouteName, ['kategori' => $activeCategory]) : route($blogIndexRouteName),
         ]);
     }
 
@@ -49,8 +51,9 @@ class BlogController extends Controller
     {
         abort_unless($blogPost->status === WorkStatus::Published, 404);
 
+        $locale = request()->attributes->get('portfolio_locale') === 'en' ? 'en' : 'id';
         $profile = SiteProfile::current();
-        $portfolio = $profile->portfolio();
+        $portfolio = $profile->portfolio($locale);
         $portfolio['meta']['title'] = $blogPost->title.' — '.$portfolio['name'];
         $portfolio['meta']['description'] = $blogPost->excerpt;
 
@@ -66,7 +69,7 @@ class BlogController extends Controller
             'relatedPosts' => $relatedPosts,
             'profile' => $profile,
             'portfolio' => $portfolio,
-            'canonicalUrl' => route('blog.show', $blogPost),
+            'canonicalUrl' => route($locale === 'en' ? 'en.blog.show' : 'blog.show', $blogPost),
             'ogType' => 'article',
             'ogImage' => $blogPost->coverUrl() ?? $profile->photoUrl(),
         ]);

@@ -245,7 +245,7 @@ class PortfolioEnhancementsTest extends TestCase
             ->assertOk()
             ->assertSee('Teknologi')
             ->assertSee('Alpine.js')
-            ->assertSee('Proyek & solusi lainnya', false)
+            ->assertSee('Proyek & solusi lainnya')
             ->assertSee('Kalkulator PoF')
             ->assertDontSee('Proyek Draf Rahasia');
     }
